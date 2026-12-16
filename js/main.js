@@ -60,7 +60,10 @@ async function main() {
   byId('game-title').textContent = game.title;
 
   const boardsElement = byId('boards');
-  cluePanel = createCluePanel({ root: byId('clue'), background: boardsElement });
+  const finalButton = byId('final-button');
+  // Final Jeopardy is locked while a clue is open, so it can't replace that
+  // clue and take away its "put it back" option.
+  cluePanel = createCluePanel({ root: byId('clue'), inertWhileOpen: [boardsElement, finalButton] });
 
   const boards = game.boards.map(({ name, categories }, boardIndex) => {
     const container = createElement('div', 'board');
@@ -107,7 +110,6 @@ async function main() {
   store.subscribe(renderBoards);
   renderBoards(store.getState());
 
-  const finalButton = byId('final-button');
   if (game.final) {
     const { category, clue, answer } = game.final;
     finalButton.hidden = false;

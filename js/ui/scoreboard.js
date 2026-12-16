@@ -74,9 +74,13 @@ export function createScoreboard({ form, list, emptyMessage, store, step, confir
 
     // A mouse click must not leave focus on + or −: Space and → drive the
     // question panel, and a focused + would award the points a second time.
-    // Keyboard users can still Tab to these buttons.
+    // Keyboard users can still Tab to these buttons. Any score or name still
+    // being typed is committed first, so it can't overwrite this click later.
     for (const button of [minusButton, plusButton]) {
-      button.addEventListener('mousedown', (event) => event.preventDefault());
+      button.addEventListener('mousedown', (event) => {
+        if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
+        event.preventDefault();
+      });
     }
     minusButton.addEventListener('click', () => store.update((state) => adjustScore(state, id, -step)));
     plusButton.addEventListener('click', () => store.update((state) => adjustScore(state, id, step)));
