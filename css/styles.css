@@ -1,0 +1,687 @@
+/* ============================================================
+   Christmas Jeopardy
+   Built to be read from the back of a room on a projector:
+   flat colours from the Berrys palette, only text/background
+   pairs that pass WCAG contrast (ratios noted below).
+   ============================================================ */
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Berrys palette */
+  --ink: #121a16;
+  --forest: #1f3325;
+  --pine: #36593b;
+  --berry: #80193b;
+  --cranberry: #cc2944;
+  --pink: #ffb3bf;
+  /* Not in the palette: a tint of its pink, for body text. */
+  --snow: #fff4f6;
+  --muted: #c9bfc1; /* 9.9:1 on ink, 7.5:1 on forest */
+
+  --radius: 4px;
+  --gap: clamp(0.3rem, 0.6vw, 0.6rem);
+  --page-pad: clamp(0.75rem, 1.5vw, 1.5rem);
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-text: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 100vh;
+  font-family: var(--font-text);
+  color: var(--snow);
+  background: var(--ink);
+  overflow-x: hidden;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--pine);
+  border-radius: var(--radius);
+  color: var(--snow); /* 16:1 on ink, 12.5:1 on forest */
+  background: transparent;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--forest);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Bold text on cranberry only: 4.9:1. */
+.btn-primary {
+  font-weight: 700;
+  border-color: var(--cranberry);
+  background: var(--cranberry);
+}
+
+.btn-primary:hover {
+  border-color: var(--berry);
+  background: var(--berry);
+}
+
+/* 10.5:1 */
+.btn-accent {
+  font-weight: 700;
+  color: var(--ink);
+  border-color: var(--pink);
+  background: var(--pink);
+}
+
+.btn-accent:hover {
+  background: var(--snow);
+}
+
+.btn-small {
+  font-size: 0.95rem;
+  padding: 0.4rem 0.85rem;
+}
+
+.btn-large {
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  padding: 0.65rem 1.5rem;
+}
+
+.link-button {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--snow);
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem var(--page-pad);
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--pink);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pink); /* 10.5:1 */
+}
+
+.topbar-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.round-switch {
+  display: flex;
+  border: 1px solid var(--pine);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.round-button {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  color: var(--snow);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.round-button + .round-button {
+  border-left: 1px solid var(--pine);
+}
+
+.round-button:hover {
+  background: var(--forest);
+}
+
+.round-button[aria-pressed="true"] {
+  color: var(--ink); /* 10.5:1 */
+  background: var(--pink);
+}
+
+/* ---------- Board ---------- */
+
+.board-area {
+  position: relative;
+  min-height: 0;
+  padding: 0 var(--page-pad);
+}
+
+.boards,
+.board {
+  height: 100%;
+}
+
+.board {
+  /* Lets tiles size their numbers from the board itself (cqw/cqh units),
+     which shrinks when more teams take up room at the bottom. */
+  container-type: size;
+  display: grid;
+  min-height: 22rem;
+  gap: var(--gap);
+  grid-template-columns: repeat(var(--columns, 6), minmax(0, 1fr));
+  grid-template-rows: minmax(3.5rem, auto) repeat(var(--rows, 5), minmax(0, 1fr));
+}
+
+/* 9.2:1. The sans is used here because the serif's hairlines get too
+   thin at this size to read from across a room. */
+.category {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--berry);
+  font-size: clamp(1.1rem, 1.6vw, 1.55rem);
+  font-weight: 700;
+  font-stretch: 87.5%;
+  line-height: 1.12;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* 8.0:1 */
+.tile {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, min(5vw, 6vh), 4.75rem); /* browsers without container units */
+  font-size: clamp(1.75rem, min(6cqw, 11cqh), 4.75rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pink);
+  background: var(--forest);
+  border: 1px solid var(--forest);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.tile:hover {
+  background: var(--pine);
+  border-color: var(--pine);
+}
+
+.tile.is-used {
+  color: var(--pine);
+  background: var(--ink);
+  border-color: var(--forest);
+}
+
+.tile.is-used:hover {
+  color: var(--muted);
+  background: var(--ink);
+}
+
+.tile-empty {
+  border: 1px solid var(--forest);
+  border-radius: var(--radius);
+}
+
+.status-message {
+  position: absolute;
+  inset: 0 var(--page-pad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 2rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+}
+
+.status-message.is-error {
+  color: var(--snow);
+  background: var(--berry);
+  border-radius: var(--radius);
+}
+
+/* ---------- Clue panel ---------- */
+
+.clue {
+  position: absolute;
+  inset: 0 var(--page-pad);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* "safe" keeps the top reachable if a very long clue can't fit */
+  justify-content: safe center;
+  overflow-y: auto;
+  gap: clamp(0.5rem, 2vh, 1.4rem);
+  padding: clamp(1rem, 3vh, 3rem) clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--pink);
+  border-radius: var(--radius);
+  background: var(--forest);
+  text-align: center;
+  animation: clue-in 0.18s ease-out;
+}
+
+@keyframes clue-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.clue p {
+  margin: 0;
+}
+
+.clue-heading {
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  color: var(--pink); /* 8.0:1 */
+}
+
+/* Text sizes follow the smaller of screen width and height so long
+   clues still fit on short (e.g. 1280×720) projectors. 12.5:1 */
+.clue-text {
+  max-width: 36ch;
+  font-size: clamp(1.4rem, min(3.9vw, 4.8vh), 3.6rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.clue-text.is-intro {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, min(6vw, 10vh), 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--pink);
+}
+
+.clue-text.is-intro::before {
+  content: "Category";
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-text);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  font-weight: 600;
+  color: var(--snow);
+}
+
+.clue-answer {
+  max-width: 36ch;
+  padding-top: clamp(0.4rem, 1.5vh, 1rem);
+  border-top: 1px solid var(--pine);
+  font-size: clamp(1.4rem, min(3.6vw, 4.8vh), 3.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--pink); /* 8.0:1 */
+  animation: clue-in 0.18s ease-out;
+}
+
+.clue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.clue-hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Short screens, down to 4:3 projectors at 1024×768 */
+@media (max-height: 800px) {
+  .clue {
+    gap: 0.6rem;
+  }
+
+  .clue-hint {
+    display: none;
+  }
+
+  .btn-large {
+    padding: 0.5rem 1.3rem;
+  }
+}
+
+/* ---------- Scoreboard ---------- */
+
+.scoreboard {
+  padding: 0.5rem var(--page-pad) 0.75rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--pink);
+}
+
+.scoreboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.scoreboard-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pink);
+}
+
+.team-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.team-form input {
+  font: inherit;
+  width: 15rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--pine);
+  border-radius: var(--radius);
+  color: var(--snow);
+  background: var(--forest);
+}
+
+.team-form input::placeholder {
+  color: var(--muted);
+}
+
+.teams {
+  display: grid;
+  /* --team-columns is set by scoreboard.js so rows come out even. */
+  grid-template-columns: repeat(var(--team-columns, 5), minmax(0, 22rem));
+  justify-content: center;
+  /* Extra row gap leaves room for the "Leading" tag on the card edge. */
+  gap: 0.9rem var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teams-empty {
+  margin: 0.25rem 0;
+  color: var(--muted);
+}
+
+.team-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.2rem;
+  padding: 0.3rem 0.45rem 0.4rem;
+  border: 1px solid var(--pine);
+  border-radius: var(--radius);
+  background: var(--forest);
+}
+
+.team-card.is-leading {
+  border-color: var(--pink);
+  box-shadow: inset 0 0 0 1px var(--pink);
+}
+
+.team-card.is-leading::before {
+  content: "Leading";
+  position: absolute;
+  top: -0.6rem;
+  left: 0.5rem;
+  padding: 0 0.35rem;
+  border-radius: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1rem;
+  color: var(--ink);
+  background: var(--pink);
+}
+
+.team-card.is-gaining {
+  animation: gain 0.7s ease-out;
+}
+
+.team-card.is-losing {
+  animation: lose 0.7s ease-out;
+}
+
+@keyframes gain {
+  from { background: var(--pine); }
+}
+
+@keyframes lose {
+  from { background: var(--berry); }
+}
+
+.team-remove {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.2rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.team-card:hover .team-remove,
+.team-remove:focus-visible {
+  opacity: 1;
+}
+
+.team-remove:hover {
+  color: var(--snow);
+  background: var(--pine);
+}
+
+/* The name wraps onto a second line rather than being cut off. 12.5:1 */
+.team-name,
+.team-name-input {
+  font: inherit;
+  width: 100%;
+  padding: 0.1rem 1.4rem;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--snow);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+
+.team-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: transparent;
+  cursor: text;
+}
+
+.team-name:hover {
+  border-color: var(--pine);
+}
+
+.team-name-input {
+  background: var(--ink);
+  border-color: var(--pink);
+}
+
+.team-name-input:focus {
+  outline: none;
+}
+
+.team-score-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.team-score {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0.25rem;
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--snow);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+
+.team-score:hover {
+  border-color: var(--pine);
+}
+
+.team-score:focus {
+  outline: none;
+  border-color: var(--pink);
+  background: var(--ink);
+}
+
+.score-button {
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--snow);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.score-button:active {
+  transform: scale(0.94);
+}
+
+.score-minus {
+  background: var(--berry); /* 9.2:1 */
+}
+
+.score-minus:hover {
+  background: var(--cranberry);
+}
+
+.score-plus {
+  background: var(--pine); /* 7.4:1 */
+}
+
+.score-plus:hover {
+  background: #44704a;
+}
+
+/* ---------- Smaller screens and motion preferences ---------- */
+
+@media (max-width: 900px) {
+  .topbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .round-switch {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .team-form {
+    width: 100%;
+  }
+
+  .team-form input {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
