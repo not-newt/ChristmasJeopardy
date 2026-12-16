@@ -103,6 +103,11 @@ body {
   transform: translateY(1px);
 }
 
+/* Locked while a clue is open (see cluePanel.js) */
+.btn[inert] {
+  opacity: 0.45;
+}
+
 /* Bold text on cranberry only: 4.9:1. */
 .btn-primary {
   font-weight: 700;
@@ -214,6 +219,9 @@ body {
 /* ---------- Board ---------- */
 
 .board-area {
+  /* The clue card sizes its text from this area (cqw/cqh units), so text
+     grows to fill the card instead of following the whole window. */
+  container-type: size;
   position: relative;
   min-height: 0;
   padding: 0 var(--page-pad);
@@ -310,6 +318,8 @@ body {
 /* ---------- Clue panel ---------- */
 
 .clue {
+  /* Set by cluePanel.js: shrinks the text of a clue too long to fit. */
+  --fit: 1;
   position: absolute;
   inset: 0 var(--page-pad);
   z-index: 2;
@@ -319,13 +329,15 @@ body {
   /* "safe" keeps the top reachable if a very long clue can't fit */
   justify-content: safe center;
   overflow-y: auto;
-  gap: clamp(0.5rem, 2vh, 1.4rem);
-  padding: clamp(1rem, 3vh, 3rem) clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(0.4rem, 2.2cqh, 1.1rem);
+  padding: clamp(0.6rem, 2.5cqh, 1.25rem) clamp(0.75rem, 2cqw, 1.75rem);
   border: 1px solid var(--pink);
   border-radius: var(--radius);
   background: var(--forest);
   text-align: center;
-  animation: clue-in 0.18s ease-out;
+  /* cluePanel.js zooms the card out of the clicked tile; the maths assumes
+     scaling from the top-left corner. */
+  transform-origin: 0 0;
 }
 
 @keyframes clue-in {
@@ -338,24 +350,24 @@ body {
 }
 
 .clue-heading {
-  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  font-size: clamp(1rem, min(2cqw, 4.5cqh), 1.8rem);
   font-weight: 700;
   color: var(--pink); /* 8.0:1 */
 }
 
-/* Text sizes follow the smaller of screen width and height so long
-   clues still fit on short (e.g. 1280×720) projectors. 12.5:1 */
+/* Sized from the board area, then scaled down by --fit only if this clue
+   and its answer wouldn't otherwise fit. 12.5:1 */
 .clue-text {
-  max-width: 36ch;
-  font-size: clamp(1.4rem, min(3.9vw, 4.8vh), 3.6rem);
+  max-width: min(100%, 32ch);
+  font-size: calc(var(--fit) * clamp(1.5rem, min(4.6cqw, 11.5cqh), 5.25rem));
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
 .clue-text.is-intro {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, min(6vw, 10vh), 5.5rem);
+  font-size: calc(var(--fit) * clamp(2.6rem, min(8cqw, 18cqh), 7rem));
   font-weight: 400;
   line-height: 1.05;
   color: var(--pink);
@@ -366,18 +378,18 @@ body {
   display: block;
   margin-bottom: 0.6rem;
   font-family: var(--font-text);
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  font-size: clamp(1rem, min(2cqw, 4.5cqh), 1.6rem);
   font-weight: 600;
   color: var(--snow);
 }
 
 .clue-answer {
-  max-width: 36ch;
-  padding-top: clamp(0.4rem, 1.5vh, 1rem);
+  max-width: min(100%, 32ch);
+  padding-top: clamp(0.3rem, 1.5cqh, 0.9rem);
   border-top: 1px solid var(--pine);
-  font-size: clamp(1.4rem, min(3.6vw, 4.8vh), 3.3rem);
+  font-size: calc(var(--fit) * clamp(1.4rem, min(4cqw, 10cqh), 4.5rem));
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   color: var(--pink); /* 8.0:1 */
   animation: clue-in 0.18s ease-out;
 }
@@ -396,10 +408,6 @@ body {
 
 /* Short screens, down to 4:3 projectors at 1024×768 */
 @media (max-height: 800px) {
-  .clue {
-    gap: 0.6rem;
-  }
-
   .clue-hint {
     display: none;
   }

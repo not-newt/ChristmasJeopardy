@@ -3,7 +3,7 @@
 A Jeopardy-style trivia game for the office Christmas party. It runs in the browser, needs no installation, and is built to be shown on a projector while one person hosts.
 
 - **Two boards:** Round 1 (100–500 points) and Round 2 (200–1000), each with 6 categories × 5 clues, plus Final Jeopardy. Switch with **Round 1 | Round 2** in the top bar.
-- **Jeopardy style:** each tile shows a clue, and teams answer in the form of a question ("What is…?"). Click a tile to show the clue, then **Show answer**. Played tiles go dark.
+- **Jeopardy style:** each tile shows a clue, and teams answer in the form of a question ("What is…?"). Click a tile and the clue zooms out of it, like on TV, then **Show answer**. Going back shrinks the card into its tile, and played tiles go dark. (The zoom is skipped if the computer is set to reduce motion.)
 - **Scoreboard:** add as many teams as you like along the bottom. Use **+** / **−** to add or take away 100 points, or click a score and type a new number. The team in front is marked **Leading**.
 - **Saves itself:** scores, played tiles and the current round are kept in the browser, so a refresh or a closed tab doesn't lose the game.
 
