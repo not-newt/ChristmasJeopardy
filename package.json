@@ -1,0 +1,13 @@
+{
+  "name": "christmas-jeopardy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Jeopardy-style trivia game for the office Christmas party that runs in the browser.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

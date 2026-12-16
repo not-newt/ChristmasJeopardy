@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Jeopardy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f3325'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='22' text-anchor='middle' fill='%23ffb3bf'%3EJ%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="title" id="game-title">Christmas Jeopardy</h1>
+    <div class="round-switch" id="round-switch" role="group" aria-label="Choose a board" hidden></div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-primary" id="final-button" hidden>Final Jeopardy</button>
+      <button type="button" class="btn" id="reset-button">Reset game</button>
+    </div>
+  </header>
+
+  <main class="board-area">
+    <div class="boards" id="boards"></div>
+
+    <!-- Replaced by the board once the game loads. If it stays on screen, the scripts couldn't run. -->
+    <p class="status-message" id="status" role="status">
+      Loading the game… If this message doesn't go away, open the game from its web address
+      (GitHub Pages) or a local web server rather than double-clicking index.html. See the README.
+    </p>
+
+    <section class="clue" id="clue" role="dialog" aria-modal="false" aria-labelledby="clue-heading" hidden>
+      <p class="clue-heading" id="clue-heading" data-clue="heading"></p>
+      <p class="clue-text" data-clue="text"></p>
+      <p class="clue-answer" data-clue="answer" hidden></p>
+      <div class="clue-actions">
+        <button type="button" class="btn btn-accent btn-large" data-clue="reveal">Show answer</button>
+        <button type="button" class="btn btn-large" data-clue="close">Back to board</button>
+      </div>
+      <button type="button" class="link-button" data-clue="put-back">Opened by mistake? Put it back on the board</button>
+      <p class="clue-hint">Space or → to continue · Esc to go back</p>
+    </section>
+  </main>
+
+  <footer class="scoreboard">
+    <div class="scoreboard-header">
+      <h2 class="scoreboard-title">Teams</h2>
+      <form class="team-form" id="team-form" autocomplete="off">
+        <label for="team-name" class="visually-hidden">New team name</label>
+        <input id="team-name" name="teamName" type="text" maxlength="30" placeholder="Team name">
+        <button type="submit" class="btn btn-primary btn-small">Add team</button>
+      </form>
+    </div>
+    <ul class="teams" id="teams" aria-label="Team scores"></ul>
+    <p class="teams-empty" id="teams-empty">No teams yet. Type a name above and press Add team.</p>
+  </footer>
+</body>
+</html>

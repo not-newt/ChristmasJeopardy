@@ -1,0 +1,380 @@
+{
+  "title": "Christmas Jeopardy",
+  "boards": [
+    {
+      "name": "Round 1",
+      "categories": [
+        {
+          "name": "Christmas Movies",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "A family flies to Paris and leaves 8-year-old Kevin McCallister behind in this 1990 comedy.",
+              "answer": "What is \"Home Alone\"?"
+            },
+            {
+              "value": 200,
+              "clue": "Ralphie's dream gift in \"A Christmas Story,\" despite warnings that he'll shoot his eye out.",
+              "answer": "What is a Red Ryder BB gun?"
+            },
+            {
+              "value": 300,
+              "clue": "Hans Gruber crashes a Christmas Eve office party at Nakatomi Plaza in this 1988 film.",
+              "answer": "What is \"Die Hard\"?"
+            },
+            {
+              "value": 400,
+              "clue": "According to Buddy in \"Elf,\" candy, candy canes, candy corn and syrup make up these.",
+              "answer": "What are the four main food groups?"
+            },
+            {
+              "value": 500,
+              "clue": "George Bailey's hometown in \"It's a Wonderful Life.\"",
+              "answer": "What is Bedford Falls?"
+            }
+          ]
+        },
+        {
+          "name": "Holiday Traditions",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "On the first day of Christmas, my true love gave to me this bird in a pear tree.",
+              "answer": "What is a partridge?"
+            },
+            {
+              "value": 200,
+              "clue": "Decorating an evergreen tree at Christmas is usually traced back to this country.",
+              "answer": "What is Germany?"
+            },
+            {
+              "value": 300,
+              "clue": "Thanks to a 1974 ad campaign, millions of families in Japan order a Christmas meal from this fast-food chain.",
+              "answer": "What is KFC (Kentucky Fried Chicken)?"
+            },
+            {
+              "value": 400,
+              "clue": "In Alpine folklore, this horned creature punishes naughty children during the Christmas season.",
+              "answer": "Who is Krampus?"
+            },
+            {
+              "value": 500,
+              "clue": "Since 1959, Swedish families have gathered at 3 p.m. on Christmas Eve to watch a cartoon special named after this Disney character.",
+              "answer": "Who is Donald Duck?"
+            }
+          ]
+        },
+        {
+          "name": "Geography",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "The largest and deepest of Earth's oceans.",
+              "answer": "What is the Pacific Ocean?"
+            },
+            {
+              "value": 200,
+              "clue": "Canada's capital city shares its name with the river it sits on.",
+              "answer": "What is Ottawa?"
+            },
+            {
+              "value": 300,
+              "clue": "At about 0.17 square miles, it's the smallest country in the world.",
+              "answer": "What is Vatican City?"
+            },
+            {
+              "value": 400,
+              "clue": "Passing through or along 10 countries, more than any other river, it flows from Germany's Black Forest to the Black Sea.",
+              "answer": "What is the Danube?"
+            },
+            {
+              "value": 500,
+              "clue": "Pretoria and Bloemfontein are two of this country's three capital cities.",
+              "answer": "What is South Africa?"
+            }
+          ]
+        },
+        {
+          "name": "Science & Nature",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "Iron oxide on its surface gives this planet its nickname, the Red Planet.",
+              "answer": "What is Mars?"
+            },
+            {
+              "value": 200,
+              "clue": "Au is the chemical symbol for this precious metal.",
+              "answer": "What is gold?"
+            },
+            {
+              "value": 300,
+              "clue": "An adult human skeleton has this many bones.",
+              "answer": "What is 206?"
+            },
+            {
+              "value": 400,
+              "clue": "Reindeer are the only deer species in which both males and females grow these.",
+              "answer": "What are antlers?"
+            },
+            {
+              "value": 500,
+              "clue": "About 4.2 light-years away, it's the closest star to the Sun.",
+              "answer": "What is Proxima Centauri?"
+            }
+          ]
+        },
+        {
+          "name": "Food & Drink",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "This green fruit is mashed to make guacamole.",
+              "answer": "What is an avocado?"
+            },
+            {
+              "value": 200,
+              "clue": "Valencia, Spain, is the birthplace of this rice dish, often made with seafood.",
+              "answer": "What is paella?"
+            },
+            {
+              "value": 300,
+              "clue": "Picked by hand from crocus flowers, it's the most expensive spice in the world by weight.",
+              "answer": "What is saffron?"
+            },
+            {
+              "value": 400,
+              "clue": "Marzipan is made mostly from sugar and this ground-up nut.",
+              "answer": "What is the almond?"
+            },
+            {
+              "value": 500,
+              "clue": "Éclairs and cream puffs are made from this light pastry, named for the French word for cabbage.",
+              "answer": "What is choux pastry?"
+            }
+          ]
+        },
+        {
+          "name": "Music",
+          "clues": [
+            {
+              "value": 100,
+              "clue": "\"Hey Jude\" and \"Let It Be\" were hits for this band from Liverpool.",
+              "answer": "Who are the Beatles?"
+            },
+            {
+              "value": 200,
+              "clue": "Even though it's made of brass, the saxophone belongs to this family of instruments.",
+              "answer": "What are the woodwinds?"
+            },
+            {
+              "value": 300,
+              "clue": "Guinness World Records lists this Bing Crosby song as the best-selling single of all time.",
+              "answer": "What is \"White Christmas\"?"
+            },
+            {
+              "value": 400,
+              "clue": "This Russian composer wrote the music for \"The Nutcracker\" ballet.",
+              "answer": "Who is Tchaikovsky?"
+            },
+            {
+              "value": 500,
+              "clue": "In 1965, Gemini 6 astronauts played this song on a harmonica and bells, the first music ever performed in space.",
+              "answer": "What is \"Jingle Bells\"?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Round 2",
+      "categories": [
+        {
+          "name": "Christmas Songs",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "This 1994 Mariah Carey song climbs back up the charts every December.",
+              "answer": "What is \"All I Want for Christmas Is You\"?"
+            },
+            {
+              "value": 400,
+              "clue": "\"Last Christmas\" was a 1984 hit for this British pop duo.",
+              "answer": "Who is Wham!?"
+            },
+            {
+              "value": 600,
+              "clue": "This reindeer's story began as a 1939 Montgomery Ward booklet and became a 1949 hit song for Gene Autry.",
+              "answer": "Who is Rudolph the Red-Nosed Reindeer?"
+            },
+            {
+              "value": 800,
+              "clue": "\"Silent Night\" was first performed on Christmas Eve 1818 in this country.",
+              "answer": "What is Austria?"
+            },
+            {
+              "value": 1000,
+              "clue": "In 1977, Bing Crosby recorded \"Little Drummer Boy\" for his TV special as a duet with this rock star.",
+              "answer": "Who is David Bowie?"
+            }
+          ]
+        },
+        {
+          "name": "Santa's Workshop",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "This snowman comes to life when a magic silk hat is placed on his head.",
+              "answer": "Who is Frosty the Snowman?"
+            },
+            {
+              "value": 400,
+              "clue": "In the Dr. Seuss story, the Grinch's heart grows this many sizes in one day.",
+              "answer": "What is three?"
+            },
+            {
+              "value": 600,
+              "clue": "In \"'Twas the Night Before Christmas,\" this reindeer is named right after Dasher, Dancer and Prancer.",
+              "answer": "Who is Vixen?"
+            },
+            {
+              "value": 800,
+              "clue": "Weighed down by chains, Ebenezer Scrooge's dead business partner is the first ghost to visit him.",
+              "answer": "Who is Jacob Marley?"
+            },
+            {
+              "value": 1000,
+              "clue": "The Santa-tracking tradition now run by NORAD began in 1955, when a newspaper ad for this store printed the wrong phone number.",
+              "answer": "What is Sears?"
+            }
+          ]
+        },
+        {
+          "name": "History",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "This ship sank on its first voyage in April 1912 after hitting an iceberg.",
+              "answer": "What is the Titanic?"
+            },
+            {
+              "value": 400,
+              "clue": "In 1969, he became the first person to walk on the Moon.",
+              "answer": "Who is Neil Armstrong?"
+            },
+            {
+              "value": 600,
+              "clue": "She reigned for 70 years, longer than any other British monarch.",
+              "answer": "Who is Queen Elizabeth II?"
+            },
+            {
+              "value": 800,
+              "clue": "It's the only one of the Seven Wonders of the Ancient World still standing.",
+              "answer": "What is the Great Pyramid of Giza?"
+            },
+            {
+              "value": 1000,
+              "clue": "The Wright brothers made the first powered airplane flights in 1903 near this North Carolina town.",
+              "answer": "What is Kitty Hawk?"
+            }
+          ]
+        },
+        {
+          "name": "Sports",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "The Stanley Cup is the championship trophy of this sport's top North American league.",
+              "answer": "What is ice hockey?"
+            },
+            {
+              "value": 400,
+              "clue": "In golf, it's the name for finishing a hole one stroke under par.",
+              "answer": "What is a birdie?"
+            },
+            {
+              "value": 600,
+              "clue": "It's the oldest of tennis's four Grand Slam tournaments, and the only one still played on grass.",
+              "answer": "What is Wimbledon?"
+            },
+            {
+              "value": 800,
+              "clue": "The Super Bowl trophy is named after this Green Bay Packers coach.",
+              "answer": "Who is Vince Lombardi?"
+            },
+            {
+              "value": 1000,
+              "clue": "Michael Phelps holds the record for the most Olympic gold medals, with this many.",
+              "answer": "What is 23?"
+            }
+          ]
+        },
+        {
+          "name": "TV Shows",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "Ross, Rachel, Monica, Chandler, Joey and Phoebe hang out at Central Perk in this sitcom.",
+              "answer": "What is \"Friends\"?"
+            },
+            {
+              "value": 400,
+              "clue": "This sitcom follows the Scranton branch of the Dunder Mifflin Paper Company.",
+              "answer": "What is \"The Office\"?"
+            },
+            {
+              "value": 600,
+              "clue": "In this 1965 TV special, Linus explains what the holiday is all about and the gang decorates a sad little tree.",
+              "answer": "What is \"A Charlie Brown Christmas\"?"
+            },
+            {
+              "value": 800,
+              "clue": "This cartoon family lives at 742 Evergreen Terrace.",
+              "answer": "Who are the Simpsons?"
+            },
+            {
+              "value": 1000,
+              "clue": "In \"Stranger Things,\" Eleven and her friends live in this fictional Indiana town.",
+              "answer": "What is Hawkins?"
+            }
+          ]
+        },
+        {
+          "name": "Animal Kingdom",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "The largest animal known to have ever lived, it's a whale.",
+              "answer": "What is the blue whale?"
+            },
+            {
+              "value": 400,
+              "clue": "Reaching about 70 miles per hour, it's the fastest land animal.",
+              "answer": "What is the cheetah?"
+            },
+            {
+              "value": 600,
+              "clue": "This Australian mammal with a duck-like bill lays eggs.",
+              "answer": "What is the platypus?"
+            },
+            {
+              "value": 800,
+              "clue": "A group of these birds is called a parliament.",
+              "answer": "What are owls?"
+            },
+            {
+              "value": 1000,
+              "clue": "Unlike lions and tigers, snow leopards can't do this.",
+              "answer": "What is roar?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "category": "Christmas History",
+    "clue": "In 1914, British and German soldiers on the Western Front stopped fighting, met in no man's land and swapped gifts in what became known as this.",
+    "answer": "What is the Christmas Truce?"
+  }
+}
